@@ -1,23 +1,54 @@
-name: First GitHub Actions Workflow
+name: GitPlatform Python CI Pipeline
 
+# Trigger configuration
 on:
   push:
     branches:
-      - main
+      - master
 
+  pull_request:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+# Workflow permissions
+permissions:
+  contents: read
+
+# Job configuration
 jobs:
-  first-job:
+  python-ci:
+
+    # Runner configuration
     runs-on: ubuntu-latest
 
+    # Execution steps
     steps:
-      - name: Print welcome message
-        run: echo "Welcome to GitHub Actions"
 
-      - name: Print current date
-        run: date
+      # Step 1: Download source code
+      - name: Checkout source code
+        uses: actions/checkout@v4
 
-      - name: Print current directory
-        run: pwd
+      # Step 2: Install Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
 
-      - name: List files
+      # Step 3: Check Python version
+      - name: Check Python version
+        run: python --version
+
+      # Step 4: Display project files
+      - name: List project files
         run: ls -la
+
+      # Step 5: Check Python syntax
+      - name: Validate Python files
+        run: python -m compileall -q login.py recharge.py
+
+      # Step 6: Success message
+      - name: Pipeline completed
+        run: echo "GitPlatform CI pipeline completed"
+
