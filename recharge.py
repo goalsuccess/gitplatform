@@ -13,3 +13,6 @@ def recharge(phone_number, amount):
         # Simulate the recharge process
         print(f"Recharging {phone_number} with ${amount}...")
         return f"Recharge successful for {phone_number} with ${amount}."
+        def recharge(phone_number, amount):
+            print(f"Recharging {phone_number} with ${amount}...")
+            
